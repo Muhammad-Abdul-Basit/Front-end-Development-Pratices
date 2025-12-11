@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="styles.css" />
+        <title>Vehicle Registration Form</title>
+    </head>
+    <body>
+        <div id="form">
+             <h4 id="mainHeading">Vehicle Registration Form</h4>
+        <h5>Select Year</h5>
+        <select id="selectYear" class="formBoxes">
+            <option formBoxes value="">--Select Year--</option>
+        </select>
+        <h5>Select Manufacturer </h5>
+        <select id="manufacturer" class="formBoxes">
+            <option value="">--Select Manufacturer--</option>
+        </select>
+        <h5>Model</h5>
+        <input id="model" class="formBoxes" type="text" placeholder=" Enter Model">
+        <h5>Registartion Number</h5>
+        <input id="registrationNumber" class="formBoxes" type="text" placeholder=" Enter Registartion Number">
+        <h5>Engine Number</h5>
+        <input id="engineNumber" class="formBoxes" type="text" placeholder=" Enter Engine Number" inputmode="numeric" step="1">
+        <h5>Chassis Number</h5>
+        <input id="chassisNumber" class="formBoxes" type="text" placeholder=" Enter Chassis Number">
+        <h5>Owner Information</h5>
+        <input id="ownerInfo" class="formBoxes" type="text" placeholder="Name, Phone NO, E-mail, " style="height: 45px;">
+        <h5>Upload Car Registration</h5>
+        <input id="carRegistrationFiles" formBoxes type="file" placeholder="Choose files"><br><br>
+        <button id="submitButton" type="submit">Submit Verification Request</button><br>
+        </div>
+        <script>
+            (function()             //Dispaly list of years from 1999 to 2025, when click on Select Year.
+                {
+                    var start=1990;
+                    var end=2025;
+                    var selectYear=document.getElementById("selectYear");
+                    for(var i=start; i<=end;i++)
+                        {
+                            var opt=document.createElement('option');
+                            opt.text=i;
+                            opt.value=i;
+                            selectYear.add(opt);
+                        }
+                })();
+            (function()             //Dispaly list of car manufacturer, when click on Select Manufacturer.
+                {
+                    var manufacturerList=["Toyota","Honda","Suzuki"];
+                    var selectManufactrure=document.getElementById("manufacturer");
+                    for(var i=0;i<manufacturerList.length;i++)
+                        {
+                            var option=document.createElement("option");
+                            option.text=manufacturerList[i];
+                            option.value=manufacturerList[i];
+                            selectManufactrure.add(option);
+                        }
+                })();
+            (function()             //Dont allow other than integer, when entering data in Engine Number box.
+                {
+                    var engineNum=document.getElementById("engineNumber");
+                    engineNum.addEventListener("input", function()
+                        {
+                            engineNum.value=engineNum.value.replace(/[^0-9]/g,'');
+                        });
+                })();
+            (function()             //Check all boxes fills as well as submission.
+                {
+                    document.getElementById("submitButton").addEventListener("click", function()
+                        {
+                            var year=document.getElementById("selectYear").value.trim();
+                            var manufacturer=document.getElementById("manufacturer").value.trim();
+                            var model=document.getElementById("model").value.trim();
+                            var registrationNumber=document.getElementById("registrationNumber").value.trim();
+                            var engineNumber=document.getElementById("engineNumber").value.trim();
+                            var chassisNumber=document.getElementById("chassisNumber").value.trim();
+                            var ownerInfo=document.getElementById("ownerInfo").value.trim();
+                            var carRegistrationFiles=document.getElementById("carRegistrationFiles").files[0];
+                    //Now check is there any blank box, then gives alert.
+                            if(!year){alert("Please Enter year from 1999 to 2025");document.getElementById("selectYear").focus();return;}
+                            if(!manufacturer){alert("Please Enter Manufacturer Name");document.getElementById("manufacturer").focus();return;}
+                            if(!model){alert("Please Enter Model");document.getElementById("model").focus();return;}
+                            if(!registrationNumber){alert("Please Registration Number");document.getElementById("registrationNumber").focus();return;}
+                            if(!engineNumber){alert("Please Enter Engine Number");document.getElementById("engineNumber").focus();return;}
+                            if(!chassisNumber){alert("Please Enter Chassis Number");document.getElementById("chassisNumber").focus();return;}
+                            if(!ownerInfo){alert("Please Enter Owner Info");document.getElementById("ownerInfo").focus();return;}
+                            if(!carRegistrationFiles){alert("Please Select the file");document.getElementById("carRegistrationFiles").focus();return;}
+                            alert("You data submit Successfully, Thanks");
+                        });
+                })();
+        </script>
+    </body>
+</html>

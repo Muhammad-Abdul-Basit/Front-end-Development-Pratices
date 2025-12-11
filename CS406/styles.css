@@ -1,0 +1,43 @@
+#form
+{
+    margin-left: 450px;
+    width: 400px;
+    border: aliceblue;
+    background-color: rgb(182, 225, 241);
+    border-radius: 10px;
+}
+#mainHeading
+{
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 22px;
+    font-weight: bold;
+    color: #004080; /* dark blue */
+    text-align: center;
+    padding-top: 15px;
+}
+h5
+{
+    font-family: "Calibri", "Segoe UI", sans-serif;
+    font-size: 14px;
+    color: #333;
+    margin-top: 1px;
+    margin-bottom: 1px;
+    margin-left: 20px;
+}
+.formBoxes
+{
+    font-family: 'Courier New', Courier, monospace;
+    margin-left: 15px;
+    width: 350px;
+    height: 30px;
+    border-radius: 10px;
+}
+button
+{
+    width: 290px;
+    margin-left: 50px;
+    height: 45px;
+    background-color: aqua;
+    margin-bottom: 30px;
+    border-radius: 10px;
+}

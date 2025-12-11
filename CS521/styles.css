@@ -1,0 +1,214 @@
+/* ---------- GENERAL / Element selectors ---------- */
+/* Requirement 1a: element selectors to style headings and paragraphs */
+/* element selector: applies to all h1 and h6 - this will be overridden by class/ID later (shows cascading) */
+h1, h6 {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #3a61a3;    /* element-level color (lowest specificity) */
+}
+
+/* element selector for paragraph */
+p, #headPara {
+  font-size: 14px;
+  color: rgb(95, 36, 90);
+}
+
+/* ---------- ID selector for intro (Requirement 1c) ---------- */
+/* #head is an ID selector to style the main introduction section */
+#head {
+  margin: 20px 100px;          /* left & right gap */
+  background-color: #eaf5ff;   /* pale background */
+  padding: 20px;
+  border-radius: 7px;
+  position: relative;
+}
+
+/* Decorative line before the intro (pseudo-element) - Requirement 3c */
+#head::before {
+  content: "";
+  display: block;
+  height: 4px;
+  width: 80px;
+  background: linear-gradient(90deg,#6ea0ff,#cce4ff);
+  position: absolute;
+  top: 8px;
+  left: 20px;
+}
+
+/* h1 styling (element rule above, refined here) */
+h1 {
+  margin: 0 0 8px 0;
+  color: rgb(64, 64, 190);      /* element-level color (can be overridden by more specific selectors) */
+  text-align: center;
+}
+
+/* ---------- SKILLS (Contextual & Class selectors) ---------- */
+/* Requirement 4: contextual selector: style only h6 inside .skills using descendant selector */
+.skills h6 {
+  display: inline-block;
+  background-color: #eaf5ff;    /* very light blue boxes requested */
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid #cce4ff;
+  margin: 5px 0;
+  font-size: 12px;
+  color: #333;
+  text-decoration: none;
+}
+
+/* Requirement 1b: use a class .skill (demonstrated by adding .skill earlier) */
+.skill {
+  /* This class could override the element/descendant rules if needed */
+  /* For demonstration we keep same style; class specificity > element */
+}
+
+/* Contextual: .skills as flex container (Requirement 4) */
+.skills {
+  display: flex;               /* puts h6 boxes on same line */
+  gap: 20px;
+  margin-left: 30px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+/* Adjacent sibling selector: style the skills container only when following .mySkills heading (Requirement 4 - adjacent) */
+.mySkills + .skills {
+  /* This rule applies when .skills is immediately after .mySkills */
+  /* small visual tweak to show sibling selector usage */
+  margin-top: 6px;
+}
+
+/* Decorative star before each .mySkills heading (Requirement 3c uses ::before) */
+.mySkills::before {
+  content: "★ ";
+  color: gold;
+  display: inline-block;
+  margin-right: 6px;
+}
+
+/* add a small decorative line also */
+.mySkills::after {
+  content: "";
+  display: inline-block;
+  height: 2px;
+  width: 40px;
+  background: #cce4ff;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+/* ---------- PROJECTS (ID + class + pseudo selectors) ---------- */
+/* #projects is an ID selector (Requirement 1c) */
+#projects {
+  display: flex;
+  gap: 20px;
+  margin-left: 30px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+/* .project is a class selector for project cards (Requirement 1b) */
+.project {
+  background-color: #eaf5ff;   /* uniform light blue rectangle as requested */
+  padding: 12px 18px;
+  border: 1px solid #cce4ff;
+  font-family: Arial, sans-serif;
+  font-size: 14px;            /* readable project title size */
+  color: #333;                /* class-level color (overrides element color) */
+  border-radius: 12px;
+  width: 240px;               /* fixed card width for uniform look */
+  box-sizing: border-box;
+}
+
+/* Requirement 3b: style the first project differently using :first-child */
+#projects .project:first-child {
+  /* first-child pseudo selector shown here */
+  background-color: #dff7ff;  /* subtle different color */
+  /* ---------- CSS Cascading demo (Requirement 5) ----------
+     Specificity:
+      - element selector h6 set color earlier (low priority)
+      - .project (class) set color: #333 (higher priority)
+      - #projects .project (ID + class) below can override class rules if needed (even higher specificity)
+  */
+  color: #0b67a6;             /* demonstrates overriding by a more specific selector */
+}
+
+/* Demonstrate sibling selector: style a project that follows another project (adjacent) (Requirement 4) */
+.project + .project {
+  /* this targets every .project that is immediately after another .project */
+  transform: translateY(0); /* placeholder - shows usage of sibling selector */
+}
+
+/* Link styles - Requirement 2: attribute selector for links that open in new tab */
+a[target="_blank"] {
+  color: blue;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Requirement 3a: hover effect for links/buttons */
+a[target="_blank"]:hover,
+.btn:hover {
+  text-decoration: underline;
+  color: darkblue;
+  cursor: pointer;
+}
+
+/* Make the project 'Click here' link appear on its own line and small */
+.project a {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 13px;
+  color: blue;
+}
+
+/* ---------- CONTACT FORM (Requirement 2: attribute selectors for inputs) ---------- */
+#contactForm {
+  margin-left: 30px;
+  margin-top: 18px;
+  max-width: 480px;
+}
+
+#contactForm label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+/* attribute selectors to style input fields (Requirement 2) */
+input[type="text"],
+input[type="email"],
+textarea {
+  width: 100%;
+  padding: 8px 10px;
+  margin-top: 6px;
+  border: 1px solid #cfd8e3;
+  border-radius: 6px;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+}
+
+/* placeholder style (extra) */
+input::placeholder,
+textarea::placeholder {
+  color: #9aa7b2;
+}
+
+/* button styling */
+.btn {
+  margin-top: 8px;
+  padding: 10px 16px;
+  background: #6ea0ff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+/* ---------- SMALL RESPONSIVENESS ---------- */
+@media (max-width: 720px) {
+  #projects, .skills {
+    flex-direction: column;
+    gap: 12px;
+  }
+}

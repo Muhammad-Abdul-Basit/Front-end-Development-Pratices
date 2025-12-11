@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>My portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Requirement 1: ID selector (intro section) -->
+  <div id="head">
+    <h1>Welcome To My Portfolio</h1>
+    <p id="headPara">
+      Hello! I'm Muhammad Abdul-Basit — a passionate web designer who loves crafting beautiful and responsive websites.
+    </p>
+  </div>
+
+  <!-- "My skills" heading (uses pseudo element for decorative star/line) -->
+  <h6 class="mySkills">My skills</h6>
+
+  <!-- Requirement 4: contextual selector - skills container and children -->
+  <div class="skills">
+    <!-- Requirement 1: class selector for skill items -->
+    <h6 class="skill">HTML &amp; CSS</h6>
+    <h6 class="skill">JavaScript</h6>
+    <h6 class="skill">React</h6>
+    <h6 class="skill">C++</h6>
+    <h6 class="skill">Python</h6>
+    <h6 class="skill">Java</h6>
+    <h6 class="skill">SQL</h6>
+    <h6 class="skill">Descriptive Data Analytics</h6>
+  </div>
+
+  <!-- Next section heading (decorative) -->
+  <h6 class="mySkills">My Projects</h6>
+
+  <!-- Requirement 1: ID selector to style projects container -->
+  <div id="projects">
+    <!-- Requirement 1: class selector for project cards -->
+    <div class="project">
+      My Github Repository for leetcode by C++
+      <!-- Requirement 2: link opens in new tab (attribute selector will style these) -->
+      <a href="https://github.com/Muhammad-Abdul-Basit/C--Leetcode-Exercises" target="_blank">Click here to view</a>
+    </div>
+
+    <div class="project">
+      My Github Repository for Data Analytics, Python and SQL
+      <a href="https://github.com/Muhammad-Abdul-Basit/Data-Analytics" target="_blank">Click here to view</a>
+    </div>
+
+    <div class="project">
+      My Github Repository for Java Practice
+      <a href="https://github.com/Muhammad-Abdul-Basit/Java-coding" target="_blank">Click here to view</a>
+    </div>
+
+    <div class="project">
+      Visit my LinkedIn account for more
+      <a href="https://www.linkedin.com/in/abdul-basit-00b8a8264/" target="_blank">Click here to view</a>
+    </div>
+  </div>
+
+  <!-- Contact form: Requirement 2 expects input[type="email"], input[type="text"] styling -->
+  <h6 class="mySkills">Contact Me</h6>
+  <form id="contactForm" action="#" method="get">
+    <label>
+      Name:
+      <input type="text" name="name" placeholder="Your name" />
+    </label>
+    <label>
+      Email:
+      <input type="email" name="email" placeholder="you@example.com" />
+    </label>
+    <label>
+      Message:
+      <textarea name="message" rows="4" placeholder="Write a short message"></textarea>
+    </label>
+    <button type="submit" class="btn">Send Message</button>
+  </form>
+
+</body>
+</html>

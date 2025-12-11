@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>ALC</title>
+    <link href="style.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+
+    <!-- Heading -->
+    <div id="Baxa">
+        <h1>XML Product Manager</h1>
+    </div>
+
+    <!-- Display Table -->
+    <div id="Tab">
+        <table id="tt" border="1">
+            <thead id="head">
+                <tr>
+                    <th class="t_padding">Product ID</th>
+                    <th class="t_padding">Name</th>
+                    <th class="t_padding">Price</th>
+                    <th class="t_padding">Category</th>
+                </tr>
+            </thead>
+            <tbody id="productBody">
+                <!-- XML Data will load here -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Add Product -->
+    <div id="add">
+        <h1>Add New Product</h1>
+        <table id="add_row" border="1">
+            <thead id="table_head">
+                <tr>
+                    <th class="t_padding">Product ID</th>
+                    <th class="t_padding">Name</th>
+                    <th class="t_padding">Price</th>
+                    <th class="t_padding">Category</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="text" id="newID"></td>
+                    <td><input type="text" id="newName"></td>
+                    <td><input type="text" id="newPrice"></td>
+                    <td><input type="text" id="newCategory"></td>
+                </tr>
+            </tbody>
+        </table>
+        <button onclick="addItem()">Add Product</button>
+    </div>
+
+    <!-- Delete Section -->
+    <div id="deleteSection">
+        <p>Enter ID to delete:</p>
+        <input type="text" id="deleteID">
+        <button onclick="deleteItem()">Delete</button>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Load XML file
+        var xhttp = new XMLHttpRequest();
+        xhttp.onreadystatechange = function () {
+            if (this.readyState == 4 && this.status == 200) {
+                loadXML(this);
+            }
+        };
+        xhttp.open("GET", "CS311.xml", true);
+        xhttp.send();
+
+        // Load XML data into table
+        function loadXML(xml) {
+            var xmlDoc = xml.responseXML;
+            var products = xmlDoc.getElementsByTagName("Product");
+            var tableBody = document.getElementById("productBody");
+
+            for (var i = 0; i < products.length; i++) {
+                var row = document.createElement("tr");
+                row.innerHTML =
+                    "<td>" + products[i].getElementsByTagName("ID")[0].childNodes[0].nodeValue + "</td>" +
+                    "<td>" + products[i].getElementsByTagName("Name")[0].childNodes[0].nodeValue + "</td>" +
+                    "<td>" + products[i].getElementsByTagName("Price")[0].childNodes[0].nodeValue + "</td>" +
+                    "<td>" + products[i].getElementsByTagName("Category")[0].childNodes[0].nodeValue + "</td>";
+                tableBody.appendChild(row);
+            }
+        }
+
+        // Add new product to table
+        function addItem() {
+            let id = document.getElementById("newID").value;
+            let name = document.getElementById("newName").value;
+            let price = document.getElementById("newPrice").value;
+            let category = document.getElementById("newCategory").value;
+
+            if (id && name && price && category) {
+                let table = document.getElementById("tt");
+                let newRow = table.insertRow(-1);
+                newRow.innerHTML = `
+                    <td>${id}</td>
+                    <td>${name}</td>
+                    <td>${price}</td>
+                    <td>${category}</td>
+                `;
+                document.getElementById("newID").value = "";
+                document.getElementById("newName").value = "";
+                document.getElementById("newPrice").value = "";
+                document.getElementById("newCategory").value = "";
+            } else {
+                alert("Please fill in all fields.");
+            }
+        }
+
+        // Delete product by ID
+        function deleteItem() {
+            let inputID = document.getElementById("deleteID").value.trim();
+            let table = document.getElementById("tt");
+
+            for (let i = 1; i < table.rows.length; i++) {
+                if (table.rows[i].cells[0].textContent.trim() === inputID) {
+                    table.deleteRow(i);
+                    break;
+                }
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+#Baxa {
+background-color:aquamarine;
+text-align: center;
+}
+#Tab
+{
+    
+    
+    text-align: center;
+}
+#head
+{
+    background-color: gray;
+    color: #faf7f7;
+}
+#tt{
+    margin-left:auto;
+    margin-right: auto;
+    width: 80%;
+}
+.t_padding
+{
+    padding: 15px;
+}
+#add
+{
+    background-color: aquamarine;
+}
+#table_head
+{
+    background-color: gray;
+    color: #faf7f7;
+}

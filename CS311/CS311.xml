@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Products>
+  <Product>
+    <ID>201</ID>
+    <Name>Wireless Mouse</Name>
+    <Category>Electronics</Category>
+    <Price>29.99</Price>
+  </Product>
+  <Product>
+    <ID>202</ID>
+    <Name>Bluetooth Speaker</Name>
+    <Category>Audio</Category>
+    <Price>45.50</Price>
+  </Product>
+  <Product>
+    <ID>203</ID>
+    <Name>USB-C Charger</Name>
+    <Category>Accessories</Category>
+    <Price>19.99</Price>
+  </Product>
+</Products>
